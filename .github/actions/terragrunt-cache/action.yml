@@ -1,0 +1,15 @@
+name: 'Terragrunt Provider Cache'
+description: 'setup provider cache dir'
+runs:
+  using: "composite"
+  steps:
+    - name: create cache directory
+      run: mkdir -p ${{ env.TG_PROVIDER_CACHE_DIR }}
+    - name: Cache Terragrunt Providers and Modules
+      uses: actions/cache@v4
+      with:
+        path: |
+          ${{ env.TG_PROVIDER_CACHE_DIR }}
+        key: terragrunt-${{ runner.os }}-${{ hashFiles('**/.terraform.lock.hcl') }}
+        restore-keys: |
+          terragrunt-${{ runner.os }}-

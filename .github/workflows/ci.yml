@@ -11,6 +11,9 @@ permissions:
   contents: read
 env:
   AWS_ACCOUNT_ID: ${{secrets.AWS_ACCOUNT_ID}}
+  TG_PROVIDER_CACHE_DIR: /home/.terraform.d/plugin-cache
+  TG_PROVIDER_CACHE: 1
+
 
 
 jobs:    
@@ -54,6 +57,7 @@ jobs:
     runs-on: ubuntu-26.04
     steps:
       - uses: actions/checkout@v7
+      - uses: actions/terragrunt-cache
       - uses: ./.github/actions/aws-oidc
         if: ${{ !env.ACT }}
       - name: Validate
@@ -71,6 +75,7 @@ jobs:
     runs-on: ubuntu-26.04
     steps:
       - uses: actions/checkout@v7
+      - uses: actions/terragrunt-cache
       - uses: ./.github/actions/aws-oidc
         if: ${{ !env.ACT }}
       - name: Plan
@@ -85,6 +90,7 @@ jobs:
     environment: dev
     steps:
       - uses: actions/checkout@v7
+      - uses: actions/terragrunt-cache
       - uses: ./.github/actions/aws-oidc
         if: ${{ !env.ACT }}
       - name: Apply
