@@ -5,6 +5,7 @@ runs:
   steps:
     - name: create cache directory
       run: mkdir -p ${{ env.TG_PROVIDER_CACHE_DIR }}
+      shell: bash
     - name: Cache Terragrunt Providers and Modules
       uses: actions/cache@v4
       with:
