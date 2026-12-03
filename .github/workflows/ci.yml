@@ -11,7 +11,7 @@ permissions:
   contents: read
 env:
   AWS_ACCOUNT_ID: ${{secrets.AWS_ACCOUNT_ID}}
-  TG_PROVIDER_CACHE_DIR: /home/.terraform.d/plugin-cache
+  TG_PROVIDER_CACHE_DIR: /home/runner/.terraform.d/plugin-cache
   TG_PROVIDER_CACHE: 1
 
 
