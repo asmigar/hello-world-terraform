@@ -82,7 +82,7 @@ jobs:
         uses: gruntwork-io/terragrunt-action@v3
         with:
           tg_dir: infra/dev
-          tg_command: plan
+          tg_command: plan -concise
 
   apply:
     needs: plan
