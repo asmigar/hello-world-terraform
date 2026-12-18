@@ -28,6 +28,7 @@ $ aws iam list-users --profile asmigar
 ```
 6. Install Opentofu's v1.13.8 version from [here](https://opentofu.org/docs/intro/install/)
 7. Install Terragrunt's latest version from [here](https://terragrunt.gruntwork.io/docs/getting-started/install/)
+5. [Docker](https://docs.docker.com/).
 ## Setup
 
 1. Apply the terraform project.
@@ -43,6 +44,10 @@ This will output
 ```bash
 cd infra/dev; terragrunt apply -var="release_version=<release_version>"
 ```
+
+## Running CI workflow locally
+1. Install [nektos/act](https://nektosact.com/installation/index.html).
+2. Run the command to run github workflow locally. `act --env-file <(aws configure export-credentials --format env-no-export)`
 
 ## TODO
 - [ ] Use opentf [state encryption](https://www.gruntwork.io/blog/make-the-switch-to-opentofu). Works without terragrunt auto generated terraform block tested on https://github.com/asmigar/create_docker_swarm. 
