@@ -47,7 +47,11 @@ cd infra/dev; terragrunt apply -var="release_version=<release_version>"
 
 ## Running CI workflow locally
 1. Install [nektos/act](https://nektosact.com/installation/index.html).
-2. Run the command to run github workflow locally. `act --env-file <(aws configure export-credentials --format env-no-export)`
+2. Update your `~/.actrc` file to trust project actrc files. Add below line:
+```
+--trust-project-actrc
+``` 
+3. Run the command to run github workflow locally. `act --env-file <(aws configure export-credentials --format env-no-export)`
 
 ## TODO
 - [ ] Use opentf [state encryption](https://www.gruntwork.io/blog/make-the-switch-to-opentofu). Works without terragrunt auto generated terraform block tested on https://github.com/asmigar/create_docker_swarm. 
