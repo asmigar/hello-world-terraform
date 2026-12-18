@@ -85,6 +85,7 @@ jobs:
           tg_command: plan -concise
 
   apply:
+    if: ${{ !github.event.act }} # skip during local actions testing
     needs: plan
     runs-on: ubuntu-26.04-arm
     environment: dev
